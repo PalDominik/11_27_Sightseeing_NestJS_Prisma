@@ -1,15 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import { CreatePoiTypeDto } from './dto/create-poi-type.dto.js';
 import { UpdatePoiTypeDto } from './dto/update-poi-type.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class PoiTypeService {
+
+  constructor(private readonly db :PrismaService){}
   create(createPoiTypeDto: CreatePoiTypeDto) {
-    return 'This action adds a new poiType';
+    return this.db.poiType.create({
+      data: createPoiTypeDto
+    });
   }
 
   findAll() {
-    return `This action returns all poiType`;
+    return this.db.poiType.findMany({
+      distinct: 'id'
+    });
   }
 
   findOne(id: number) {

@@ -12,6 +12,11 @@ export class TownController {
     return this.townService.create(createTownDto);
   }
 
+  @Get('Pois')
+  onlyPoi(){
+    return this.townService.onlyPoi();
+  }
+
   @Get()
   findAll() {
     return this.townService.findAll();

@@ -8,13 +8,24 @@ export class TownService {
   constructor(private readonly db :PrismaService){}
 
   create(createTownDto: CreateTownDto) {
-    return 'This action adds a new town';
+    return this.db.town.create({
+      data:createTownDto
+    });
+  }
+
+  onlyPoi(){
+    return this.db.town.findMany(
+      {
+        select: {Points_of_intres: {include: {type : true}}}
+        
+      }
+    )
   }
 
   findAll() {
     return this.db.town.findMany(
       {
-        include: {Points_of_intres: true}
+        include: {Points_of_intres: {include: {type: true}}}
       }
     );
   }

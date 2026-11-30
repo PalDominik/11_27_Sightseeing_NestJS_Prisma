@@ -31,7 +31,7 @@ model Poi{
   name String
   type PoiType @relation(fields: [typeId], references: [id] )
   typeId Int
-  altidude Int
+  latitude Int
   longitude Float
   town Town @relation(fields: [townid],references: [id])
   townid Int
